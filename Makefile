@@ -9,9 +9,13 @@ all			:
 clean			:
 	${DOCKER_COMPOSE} down 
 
-fclean			:	clean
+rm_volumes		:
+	ifneq ($(strip $(VOLUMES)),)
+		docker volume rm $(VOLUMES)
+
+fclean			:	clean rm_volumes
 	docker system prune -af --volumes
-	docker volume rm $(VOLUMES)
+#	docker volume rm $(VOLUMES)
 	sudo rm -rf /home/fsariogl/data/wordpress
 	sudo rm -rf /home/fsariogl/data/mariadb
 
