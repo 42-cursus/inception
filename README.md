@@ -1,0 +1,69 @@
+# Inception
+
+## Introduction
+
+This project's goal is to create a website using Docker images that we will need to create. The website will be a simple one, with a few pages, and will be hosted on the machine that runs the Docker containers.
+
+## Guidelines
+
+- Needs to run on a VM.
+- Any file should be in a `srcs` directory.
+- A `Makefile` to build the Docker images using `docker-compose.yml`.
+- A `docker-compose.yml` to run the containers.
+- You will use `docker compose` to run the containers.
+- `restart: unless-stopped` (containers have to restart in case of a crash).
+- `network: host` or using `--link`/`links` is forbidden.
+- `latest` tag is forbidden.
+- No password in `Dockerfiles`.
+- Needs to use `environment variables` (use `.env` file at the root of `srcs`).
+- The `Nginx` should be the only entry point for the website (port `443` using TLSv1.2 or TLSv1.3).
+
+## Images
+
+- Name should be the same as the service.
+- Each service in its own dedicated container.
+- Built from penultimate (2nd to last) version of `Alpine` or `Debian`.
+- One `Dockerfile` per service.
+- `Dockerfiles` should be called in the `docker-compose.yml` by the `Makefile`.
+
+## Containers
+
+1. `Nginx` with TLSv1.2 or TLSv1.3.
+2. `Wordpress` + `php-fpm` (must be installed and configured) without Nginx in the container.
+3. `MariaDB`.
+
+## Volumes
+
+1. WordPress database (for `MariaDB`).
+2. WordPress website files (for `WordPress`, `PHP-FPM`, and `Nginx`).
+
+They will be available in the `/home/login/data` directory of the host.
+
+## Network
+
+1. A `bridge` network (to connect the containers).
+
+## Security
+
+- PID 1 should be the `init` system, and the `services` should be `non-root` users.
+- The `services` should be able to autoheal (restart) if they crash.
+
+## Database
+
+Needs to be 2 users, one of them `admin` (its username can't contain `admin`/`Admin`).
+
+## WordPress
+
+- The domain name has to point to the local IP.
+- This domain name must be `login.42.fr` (`login` being your login)
+    example: `wil.42.fr` will redirect to the IP address pointing to wil's website.
+
+# Tests
+
+## Database
+
+To test the database, you can use the following command:
+`docker-compose exec mariadb mysql -u root -p -e "SHOW DATABASES;"`
+`docker-compose exec mariadb mysql -u userhere -p -e "SHOW DATABASES;"`
+
+You should see a folder in the /home/login/data directory of the host named `inception` or whatever you named the database.
