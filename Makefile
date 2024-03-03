@@ -81,7 +81,7 @@ clean: down
 	@echo -e "\n$(FG_RED)[CLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)data directory$(RESET)..."
 	sudo $(RM) $(DATA_DIR)
 	@echo -e "\n$(FG_RED)[CLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)Docker containers and dependencies$(RESET)..."
-	$(DOCKER_COMPOSE) down --volumes
+	$(DOCKER_COMPOSE) down --rmi all --volumes
 
 fclean: clean
 	@echo -e "\n$(FG_RED)$(BOLD)[FCLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)Docker volumes$(RESET)..."
