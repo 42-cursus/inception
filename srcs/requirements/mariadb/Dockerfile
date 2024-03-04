@@ -1,5 +1,5 @@
-# # Description: This file is used to build the mariadb image.
-# # Author: maplepy
+# Description: This file is used to build the mariadb image.
+# Author: maplepy
 # FROM alpine:3.18
 FROM debian:buster
 

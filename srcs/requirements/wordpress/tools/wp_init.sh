@@ -1,15 +1,23 @@
-#!/bin/bash
-set -e
-sleep 10
+#!/bin/sh
 
-cd /var/www/wordpress
-if ! wp core is-installed --allow-root
+#check if wp-config.php exist
+if [ -f ./wp-config.php ]
 then
-	wp core download --path=/var/www/wordpress --allow-root
-	wp config create --allow-root --path=/var/www/wordpress --dbname="$DB_NAME" --dbuser="$DB_USER" --dbpass="$DB_PASS" --dbhost=mariadb --dbprefix=wp_  --force
-	wp core install --allow-root --url=https://croy.42.fr --url="$DOMAIN_NAME" --admin_user="$WP_ADMIN" --admin_password="$WP_ADMIN_PASS" --title="$WP_TITLE" --admin_email="$WP_MAIL"
-	wp plugin update --allow-root --all
-	wp user create --allow-root "$WP_USER" subscriber_here@student.42lyon.fr --role=subscriber --user_pass="$WP_USER_PWD"
+	echo "wordpress already downloaded"
+else
+	#Download wordpress and all config file
+	wget http://wordpress.org/latest.tar.gz
+	tar xfz latest.tar.gz
+	mv wordpress/* .
+	rm -rf latest.tar.gz
+	rm -rf wordpress
+
+	#Inport env variables in the config file
+	sed -i "s/username_here/$DB_USER/g" wp-config-sample.php
+	sed -i "s/password_here/$DB_PASS/g" wp-config-sample.php
+	sed -i "s/localhost/$MYSQL_HOSTNAME/g" wp-config-sample.php
+	sed -i "s/database_name_here/$MYSQL_DATABASE/g" wp-config-sample.php
+	cp wp-config-sample.php wp-config.php
 fi
-mkdir -p /run/php/
-php-fpm7.3 -F
+
+exec "$@"
