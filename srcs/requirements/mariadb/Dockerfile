@@ -5,7 +5,7 @@ FROM alpine:3.18
 LABEL maintainer="maplepy <croy@noreply42.invalid>"
 
 # Install MariaDB
-RUN apk update && apk upgrade && \
+RUN apk update && \
     apk --no-cache add mariadb mariadb-client && \
     rm -rf /var/cache/apk/*
 
@@ -17,4 +17,3 @@ COPY entrypoint.sh /tmp/entrypoint.sh
 
 # Set the default command to run when the container starts
 ENTRYPOINT ["sh", "/tmp/entrypoint.sh"]
-# ENTRYPOINT [ "ls", "-la", "/tmp" ]
