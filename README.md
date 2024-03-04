@@ -58,6 +58,23 @@ Needs to be 2 users, one of them `admin` (its username can't contain `admin`/`Ad
 - This domain name must be `login.42.fr` (`login` being your login)
     example: `wil.42.fr` will redirect to the IP address pointing to wil's website.
 
+## NGINX
+```
+openssl req: openssl command to generate a new certificate
+-x509: output a self-signed certificate instead of a certificate request
+-nodes: do not encrypt the private key (no password to the private key)
+-days 365: certificate will be valid for 365 days
+-newkey rsa:2048: generate a new certificate request and a new private key
+-keyout /etc/nginx/ssl/inception.key: output the private key to the specified file
+-out /etc/nginx/ssl/inception.crt: output the certificate to the specified file
+C=FR: Country
+ST=Rhone: State
+L=Lyon: Location
+O=42: Organization
+OU=42: Organizational Unit
+CN=croy.42.fr: Common Name
+```
+
 # Tests
 
 ## Database
