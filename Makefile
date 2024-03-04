@@ -101,7 +101,7 @@ show:
 	@echo -e "\n$(FG_LIGHT_BLUE)$(ITALIC)Docker images$(RESET):"
 	docker images
 	@echo -e "\n$(FG_LIGHT_BLUE)$(ITALIC)Docker logs$(RESET):"
-	$(DOCKER_COMPOSE) logs --tail=10
+	$(DOCKER_COMPOSE) logs -n10
 
 re: clean
 	@$(MAKE) up
