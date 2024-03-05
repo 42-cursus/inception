@@ -56,13 +56,6 @@ services:
       - wordpress
       - mariadb
 
-      # test:
-      #   image: busybox
-      #   container_name: test
-      #   command: sh -c 'echo "Test read and write" > /mnt/test.txt && touch /mnt/test_from_container.txt && ls -l /mnt'
-      #   volumes:
-      #     - wordpress_data:/mnt
-
 networks:
   inception:
     name: inception
