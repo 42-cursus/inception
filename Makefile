@@ -103,6 +103,9 @@ show:
 	@echo -e "\n$(FG_LIGHT_BLUE)$(ITALIC)Docker logs$(RESET):"
 	$(DOCKER_COMPOSE) logs -n10
 
+logs: up
+	$(DOCKER_COMPOSE) logs -f
+
 re: clean
 	@$(MAKE) up
 
