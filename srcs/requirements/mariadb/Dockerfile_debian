@@ -5,18 +5,16 @@ FROM debian:buster
 LABEL maintainer="maplepy <croy@noreply42.invalid>"
 
 # Install MariaDB
-RUN	apt-get update -y && apt-get upgrade -y \
-    &&	apt-get install -y mariadb-server procps \
-    &&	apt-get clean \
-    &&	rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+RUN apt-get update -y && apt-get upgrade -y \
+    && apt-get install -y mariadb-server procps \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Modify the bind-address in the MariaDB configuration to allow connections from any IP
-RUN sed -i 's/bind-address/bind-address = 0.0.0.0 #/i' /etc/mysql/mariadb.conf.d/50-server.cnf
+# RUN sed -i 's/bind-address/bind-address = 0.0.0.0 #/i' /etc/mysql/mariadb.conf.d/50-server.cnf
 
-# Set the ARGS here for now
-ARG WP_DB_NAME=inception
-ARG WP_DB_USER=maplepy
-ARG WP_DB_PASS=change_me
+# Copy the MariaDB configuration file into the image
+# COPY 50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 
 # Copy the entrypoint script into the image
 COPY entrypoint_debian.sh /usr/local/bin/entrypoint.sh
@@ -28,6 +26,5 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 EXPOSE 3306
 
 # Set the default command to run when the container starts
-# CMD ["mysqld", "--user=mysql", "--console"]
-ENTRYPOINT [ "/usr/local/bin/entrypoint.sh" ]
-# ENTRYPOINT [ "ls", "-la", "/tmp" ]
+CMD [ "/usr/local/bin/entrypoint.sh" ]
+# ENTRYPOINT [ "/usr/local/bin/entrypoint.sh" ]
