@@ -5,7 +5,6 @@ RUN apk update && \
     php7 php-phar php-json php-curl php-fpm php-mysqli php-iconv
 
 RUN addgroup nginx && adduser -S -G nginx nginx
-# RUN adduser -S nginx && addgroup -S nginx
 
 COPY www.conf /etc/php7/php-fpm.d/www.conf
 
