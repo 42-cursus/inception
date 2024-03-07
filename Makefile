@@ -106,6 +106,9 @@ show:
 logs: up
 	$(DOCKER_COMPOSE) logs -f
 
+relogs: re
+	$(DOCKER_COMPOSE) logs -f
+
 re: clean
 	@$(MAKE) up
 
