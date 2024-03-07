@@ -39,6 +39,7 @@ services:
     volumes:
       # - wordpress_data:/var/www/wordpress # or /var/www/html
       - "~/git/42/inception/data/wordpress:/var/www/html"
+      # - "~/git/42/inception/data/wordpress:/var/www/html/wordpress"
     depends_on:
       - mariadb
 
@@ -54,6 +55,7 @@ services:
     volumes:
       # - wordpress_data:/var/www/html
       - "~/git/42/inception/data/wordpress:/var/www/html"
+      # - "~/git/42/inception/data/wordpress:/var/www/html/wordpress"
     depends_on:
       - wordpress
       - mariadb

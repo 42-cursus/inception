@@ -23,7 +23,8 @@ COPY www.conf /etc/php7/php-fpm.d/www.conf
 ADD https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar /usr/bin/wp
 RUN chmod +x /usr/bin/wp
 
-WORKDIR /var/www/html/wordpress
+WORKDIR /var/www/html
+# WORKDIR /var/www/html/wordpress
 
 COPY entrypoint.sh /tmp/entrypoint.sh
 ENTRYPOINT ["sh", "/tmp/entrypoint.sh"]
