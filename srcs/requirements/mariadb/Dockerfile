@@ -9,11 +9,7 @@ RUN apk update && \
     apk --no-cache add mariadb mariadb-client && \
     rm -rf /var/cache/apk/*
 
-# Expose the default MariaDB port
-# EXPOSE 3306
-
 # Copy the entrypoint script into the image
-# COPY entrypoint.sh /tmp/entrypoint.sh
 COPY entrypoint.sh /tmp/entrypoint.sh
 
 # Set the default command to run when the container starts
