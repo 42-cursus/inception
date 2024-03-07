@@ -14,7 +14,7 @@ RUN apk update && \
 
 # Copy the entrypoint script into the image
 # COPY entrypoint.sh /tmp/entrypoint.sh
-COPY entrypoint_debian.sh /tmp/entrypoint.sh
+COPY entrypoint.sh /tmp/entrypoint.sh
 
 # Set the default command to run when the container starts
 ENTRYPOINT ["sh", "/tmp/entrypoint.sh"]
