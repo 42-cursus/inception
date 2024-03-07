@@ -1,10 +1,8 @@
 FROM alpine:3.13
 
-RUN apk update
-RUN apk add --no-cache --quiet --update curl bash vim
-RUN apk add --no-cache --quiet --update mariadb-client
-RUN apk add --no-cache --quiet --update php7 php-phar \
-    php-json php-curl php-fpm php-mysqli php-iconv
+RUN apk update && \
+    apk add --no-cache mariadb-client \
+    php7 php-phar php-json php-curl php-fpm php-mysqli php-iconv
 
 RUN addgroup nginx && adduser -S -G nginx nginx
 # RUN adduser -S nginx && addgroup -S nginx
