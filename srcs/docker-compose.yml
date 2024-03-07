@@ -41,22 +41,20 @@ services:
     depends_on:
       - mariadb
 
-  # nginx:
-  #   <<: *defaults
-  #   container_name: nginx
-  #   build:
-  #     context: ./requirements/nginx
-  #   env_file:
-  #     - .env
-  #   ports:
-  #     - "80:80"
-  #     - "443:443"
-  #   volumes:
-  #     - wordpress_data:/var/www/html
-  #   depends_on:
-  #     # make nginx wait for the wordpress and mariadb services to be ready before starting
-  #     - wordpress
-  #     - mariadb
+  nginx:
+    <<: *defaults
+    container_name: nginx
+    build:
+      context: ./requirements/nginx
+    env_file:
+      - .env
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress_data:/var/www/html
+    depends_on:
+      - wordpress
+      - mariadb
 
 networks:
   inception:
