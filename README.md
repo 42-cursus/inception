@@ -37,7 +37,7 @@ This project's goal is to create a website using Docker images that we will need
 1. WordPress database (for `MariaDB`).
 2. WordPress website files (for `WordPress`, `PHP-FPM`, and `Nginx`).
 
-They will be available in the `/home/login/data` directory of the host.
+They will be available in the `~/data` directory of the host.
 
 ## Network
 

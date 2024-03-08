@@ -10,20 +10,11 @@ RUN apt-get update -y && apt-get upgrade -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# Modify the bind-address in the MariaDB configuration to allow connections from any IP
-# RUN sed -i 's/bind-address/bind-address = 0.0.0.0 #/i' /etc/mysql/mariadb.conf.d/50-server.cnf
-
-# Copy the MariaDB configuration file into the image
-# COPY 50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
-
 # Copy the entrypoint script into the image
 COPY entrypoint_debian.sh /usr/local/bin/entrypoint.sh
 
 # Set the entrypoint script as executable
 RUN chmod +x /usr/local/bin/entrypoint.sh
-
-# Expose the default MariaDB port
-EXPOSE 3306
 
 # Set the default command to run when the container starts
 CMD [ "/usr/local/bin/entrypoint.sh" ]

@@ -40,11 +40,6 @@ EOF
     # CREATE USER IF NOT EXISTS '$DB_USER'@'%' IDENTIFIED BY '$DB_PASSWORD'; <- create the user
     # GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'%'; <- grant privileges to the user
     # FLUSH PRIVILEGES; <- apply changes
-
-    # # Stop the MySQL service but wait for a few seconds before doing so
-    # # this avoids error `2002 (Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2))`
-    # sleep 5
-    # service mysql stop
 fi
 
 sed -i "s|skip-networking|# skip-networking|g" /etc/my.cnf.d/mariadb-server.cnf

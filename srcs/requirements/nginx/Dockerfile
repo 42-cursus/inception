@@ -1,4 +1,8 @@
+# Description: This file is used to build the nginx image.
+# Author: maplepy
 FROM alpine:3.13
+
+LABEL maintainer="maplepy <croy@noreply42.invalid>"
 
 RUN	apk update && \
     apk add --no-cache nginx openssl
