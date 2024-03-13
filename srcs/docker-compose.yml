@@ -20,12 +20,10 @@ services:
     container_name: mariadb
     build:
       context: ./requirements/mariadb
-      # dockerfile: Dockerfile_debian
     env_file:
       - .env
     volumes:
       - "~/data/mariadb:/var/lib/mysql"
-      # - mariadb_data:/var/lib/mysql
 
   wordpress:
     <<: *defaults
@@ -35,7 +33,6 @@ services:
     env_file:
       - .env
     volumes:
-      # - wordpress_data:/var/www/wordpress # or /var/www/html
       - "~/data/wordpress:/var/www/html"
     depends_on:
       - mariadb
@@ -50,10 +47,7 @@ services:
     ports:
       - "443:443"
     volumes:
-      # - wordpress_data:/var/www/html
       - "~/data/wordpress:/var/www/html"
-      # - "~/git/42/inception/data/wordpress:/var/www/html"
-      # - "~/git/42/inception/data/wordpress:/var/www/html/wordpress"
     depends_on:
       - wordpress
       - mariadb
@@ -62,23 +56,3 @@ networks:
   inception:
     name: inception
     driver: bridge
-
-volumes:
-  wordpress_data:
-    name: wordpress_data
-
-# volumes:
-#   wordpress_data:
-#     name: wordpress_data
-#     driver_opts:
-#       type: none
-#       # device: ~/data/wordpress
-#       device: /home/maplepy/git/42/inception/data/wordpress
-#       o: bind
-#   mariadb_data:
-#     name: mariadb_data
-#     driver_opts:
-#       type: none
-#       # device: ~/data/mariadb
-#       device: /home/maplepy/git/42/inception/data/mariadb
-#       o: bind
