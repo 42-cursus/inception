@@ -12,5 +12,7 @@ RUN apk update && \
 # Copy the entrypoint script into the image
 COPY entrypoint.sh /tmp/entrypoint.sh
 
+EXPOSE 3306
+
 # Set the default command to run when the container starts
 ENTRYPOINT ["sh", "/tmp/entrypoint.sh"]

@@ -17,5 +17,7 @@ RUN chmod +x /usr/bin/wp
 
 WORKDIR /var/www/html
 
+EXPOSE 9000
+
 COPY entrypoint.sh /tmp/entrypoint.sh
 ENTRYPOINT ["sh", "/tmp/entrypoint.sh"]
