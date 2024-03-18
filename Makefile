@@ -62,7 +62,6 @@ USER := $(shell whoami)
 
 # --------- PROJECT VARIABLES ---------
 DATA_DIR := ~/data
-# DATA_DIR := ~/git/42/inception/data
 
 
 # -------------- RECIPES --------------
