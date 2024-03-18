@@ -23,7 +23,8 @@ services:
     env_file:
       - .env
     volumes:
-      - "~/data/mariadb:/var/lib/mysql"
+      - mariadb_data:/var/lib/mysql
+      # - "~/data/mariadb:/var/lib/mysql"
 
   wordpress:
     <<: *defaults
@@ -33,7 +34,8 @@ services:
     env_file:
       - .env
     volumes:
-      - "~/data/wordpress:/var/www/html"
+      - wordpress_data:/var/www/html
+      # - "~/data/wordpress:/var/www/html"
     depends_on:
       - mariadb
 
@@ -47,12 +49,27 @@ services:
     ports:
       - "443:443"
     volumes:
-      - "~/data/wordpress:/var/www/html"
+      - wordpress_data:/var/www/html
+      # - "~/data/wordpress:/var/www/html"
     depends_on:
       - wordpress
       - mariadb
 
+volumes:
+  wordpress_data:
+    # name: wordpress_data
+    driver_opts:
+      type: none
+      device: ~/data/wordpress
+      o: bind
+  mariadb_data:
+    # name: mariadb_data
+    driver_opts:
+      type: none
+      device: ~/data/mariadb
+      o: bind
+
 networks:
   inception:
-    name: inception
-    driver: bridge
+    # name: inception
+    # driver: bridge
