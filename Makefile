@@ -76,19 +76,21 @@ down:
 	@echo -e "\n$(FG_YELLOW)[DOWN]$(RESET) Stopping $(FG_LIGHT_BLUE)$(ITALIC)Docker containers$(RESET)..."
 	$(DOCKER_COMPOSE) down
 
-clean: down
-	@echo -e "\n$(FG_RED)[CLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)data directory$(RESET)..."
-	sudo $(RM) $(DATA_DIR)
+clean:
 	@echo -e "\n$(FG_RED)[CLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)Docker containers and dependencies$(RESET)..."
 	$(DOCKER_COMPOSE) down --rmi all --volumes
+	@echo -e "\n$(FG_RED)[CLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)data directory$(RESET)..."
+	sudo $(RM) $(DATA_DIR)
 
-fclean: clean
+purge: clean
 	@echo -e "\n$(FG_RED)$(BOLD)[FCLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)Docker volumes$(RESET)..."
 	docker volume prune --force
 	@echo -e "\n$(FG_RED)$(BOLD)[FCLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)Docker networks$(RESET)..."
 	docker network prune --force
 	@echo -e "\n$(FG_RED)$(BOLD)[FCLEAN]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)Docker images$(RESET)..."
 	docker image prune --force --all
+	@echo -e "\n$(FG_RED)$(BOLD)[PURGE]$(RESET) Removing $(FG_LIGHT_BLUE)$(ITALIC)Docker system$(RESET)..."
+	docker system prune --force --all --volumes
 
 show:
 	@echo -e "\n$(FG_LIGHT_BLUE)$(ITALIC)Docker containers$(RESET):"
@@ -105,11 +107,10 @@ show:
 logs: up
 	$(DOCKER_COMPOSE) logs -f
 
-relogs: re
-	$(DOCKER_COMPOSE) logs -f
-
-re: clean
+re: down
 	@$(MAKE) up
 
+relogs: re
+	$(DOCKER_COMPOSE) logs -f
 
 .PHONY: up down clean fclean show re
