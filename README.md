@@ -10,7 +10,7 @@ This project's goal is to create a website using Docker images that we will need
 
 ## Build / Setup
 
-Requires Docker with `docker-compose`. Settings are read from `srcs/.env`.
+Requires Docker with `docker-compose`. Copy `srcs/.env.example` to `srcs/.env` and fill in the values.
 
 ```bash
 git clone https://github.com/42-cursus/inception.git
